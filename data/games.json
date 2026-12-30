@@ -1,0 +1,630 @@
+{
+ "updated": "2026-12-30T10:46:03.516Z",
+ "season": "2027",
+ "games": [
+  {
+   "id": "irw4a9zeedwy",
+   "date": "2027-01-08",
+   "phase": "REG",
+   "round": "",
+   "venue": "TD Garden, Boston, MA",
+   "played": false,
+   "tipoff_utc": "2027-01-09T01:30:00.000Z",
+   "away": {
+    "name": "Vinyl",
+    "score": null
+   },
+   "home": {
+    "name": "Breeze",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/irw4a9zeedwy"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "adp89x8e4pe4",
+   "date": "2027-01-08",
+   "phase": "REG",
+   "round": "",
+   "venue": "Intuit Dome, Inglewood, CA",
+   "played": false,
+   "tipoff_utc": "2027-01-09T04:30:00.000Z",
+   "away": {
+    "name": "Hive",
+    "score": null
+   },
+   "home": {
+    "name": "Laces",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/adp89x8e4pe4"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "lygmupwgjuu3",
+   "date": "2027-01-11",
+   "phase": "REG",
+   "round": "",
+   "venue": "Little Caesars Arena, Detroit, MI",
+   "played": false,
+   "tipoff_utc": "2027-01-12T00:00:00.000Z",
+   "away": {
+    "name": "Mist",
+    "score": null
+   },
+   "home": {
+    "name": "Breeze",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/lygmupwgjuu3"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "8jda1nncbkq4",
+   "date": "2027-01-11",
+   "phase": "REG",
+   "round": "",
+   "venue": "Chase Center, San Francisco, CA",
+   "played": false,
+   "tipoff_utc": "2027-01-12T04:30:00.000Z",
+   "away": {
+    "name": "Laces",
+    "score": null
+   },
+   "home": {
+    "name": "Lunar Owls",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/8jda1nncbkq4"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "474yjp27j3j4",
+   "date": "2027-01-20",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-01-21T00:30:00.000Z",
+   "away": {
+    "name": "Rose",
+    "score": null
+   },
+   "home": {
+    "name": "Laces",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/474yjp27j3j4"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "lye8dk6yi9ks",
+   "date": "2027-01-20",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-01-21T02:00:00.000Z",
+   "away": {
+    "name": "Breeze",
+    "score": null
+   },
+   "home": {
+    "name": "Phantom",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/lye8dk6yi9ks"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "u3lydm70ypoo",
+   "date": "2027-01-22",
+   "phase": "REG",
+   "round": "",
+   "venue": "Barclays Center, Brooklyn, NY",
+   "played": false,
+   "tipoff_utc": "2027-01-23T00:30:00.000Z",
+   "away": {
+    "name": "Lunar Owls",
+    "score": null
+   },
+   "home": {
+    "name": "Breeze",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/u3lydm70ypoo"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "ep88i472fwzv",
+   "date": "2027-01-23",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-01-24T01:00:00.000Z",
+   "away": {
+    "name": "Laces",
+    "score": null
+   },
+   "home": {
+    "name": "Vinyl",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/ep88i472fwzv"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "v10cga51biz0",
+   "date": "2027-01-24",
+   "phase": "REG",
+   "round": "",
+   "venue": "Target Center, Minneapolis, MN",
+   "played": false,
+   "tipoff_utc": "2027-01-24T20:30:00.000Z",
+   "away": {
+    "name": "Breeze",
+    "score": null
+   },
+   "home": {
+    "name": "Hive",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/v10cga51biz0"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "73gsb65sb9vz",
+   "date": "2027-01-26",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-01-27T00:30:00.000Z",
+   "away": {
+    "name": "Phantom",
+    "score": null
+   },
+   "home": {
+    "name": "Laces",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/73gsb65sb9vz"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "e8m4j9gtjmt3",
+   "date": "2027-01-30",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-01-31T01:00:00.000Z",
+   "away": {
+    "name": "Laces",
+    "score": null
+   },
+   "home": {
+    "name": "Mist",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/e8m4j9gtjmt3"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "niyn6lapht7l",
+   "date": "2027-01-30",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-01-31T02:30:00.000Z",
+   "away": {
+    "name": "Breeze",
+    "score": null
+   },
+   "home": {
+    "name": "Rose",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/niyn6lapht7l"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "vydkxwxc1v4d",
+   "date": "2027-02-01",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-02-02T00:30:00.000Z",
+   "away": {
+    "name": "Laces",
+    "score": null
+   },
+   "home": {
+    "name": "Breeze",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/vydkxwxc1v4d"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "613nodoa9d3j",
+   "date": "2027-02-05",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-02-06T00:30:00.000Z",
+   "away": {
+    "name": "Laces",
+    "score": null
+   },
+   "home": {
+    "name": "Hive",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/613nodoa9d3j"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "mxtxl4gg79w1",
+   "date": "2027-02-05",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-02-06T02:00:00.000Z",
+   "away": {
+    "name": "Breeze",
+    "score": null
+   },
+   "home": {
+    "name": "Lunar Owls",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/mxtxl4gg79w1"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "sbuqumm675kj",
+   "date": "2027-02-07",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-02-08T01:00:00.000Z",
+   "away": {
+    "name": "Hive",
+    "score": null
+   },
+   "home": {
+    "name": "Breeze",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/sbuqumm675kj"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "jq3qz8jdqvwe",
+   "date": "2027-02-07",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-02-08T02:30:00.000Z",
+   "away": {
+    "name": "Lunar Owls",
+    "score": null
+   },
+   "home": {
+    "name": "Laces",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/jq3qz8jdqvwe"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "zqb7t9c64hm9",
+   "date": "2027-02-12",
+   "phase": "REG",
+   "round": "",
+   "venue": "Toyota Center, Houston, TX",
+   "played": false,
+   "tipoff_utc": "2027-02-13T00:30:00.000Z",
+   "away": {
+    "name": "Phantom",
+    "score": null
+   },
+   "home": {
+    "name": "Breeze",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/zqb7t9c64hm9"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "z94reyzbh3tw",
+   "date": "2027-02-12",
+   "phase": "REG",
+   "round": "",
+   "venue": "Toyota Center, Houston, TX",
+   "played": false,
+   "tipoff_utc": "2027-02-13T02:00:00.000Z",
+   "away": {
+    "name": "Vinyl",
+    "score": null
+   },
+   "home": {
+    "name": "Laces",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/z94reyzbh3tw"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "iswrp4iyvl4x",
+   "date": "2027-02-15",
+   "phase": "REG",
+   "round": "",
+   "venue": "Xfinity Mobile Arena, Philadelphia, PA",
+   "played": false,
+   "tipoff_utc": "2027-02-16T02:00:00.000Z",
+   "away": {
+    "name": "Breeze",
+    "score": null
+   },
+   "home": {
+    "name": "Laces",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/iswrp4iyvl4x"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "gjc4lj3ac7au",
+   "date": "2027-02-27",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-02-27T22:00:00.000Z",
+   "away": {
+    "name": "Laces",
+    "score": null
+   },
+   "home": {
+    "name": "Rose",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/gjc4lj3ac7au"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "7s9qei1inmx7",
+   "date": "2027-02-27",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-02-27T23:30:00.000Z",
+   "away": {
+    "name": "Breeze",
+    "score": null
+   },
+   "home": {
+    "name": "Mist",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/7s9qei1inmx7"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "qy2sw4jzfwin",
+   "date": "2027-03-01",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-03-02T00:30:00.000Z",
+   "away": {
+    "name": "Rose",
+    "score": null
+   },
+   "home": {
+    "name": "Breeze",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/qy2sw4jzfwin"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "6l3vbyes6f4o",
+   "date": "2027-03-01",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": "2027-03-02T02:00:00.000Z",
+   "away": {
+    "name": "Mist",
+    "score": null
+   },
+   "home": {
+    "name": "Laces",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/6l3vbyes6f4o"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "ljbteflg3zf7",
+   "date": "2027-03-05",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": null,
+   "away": {
+    "name": "Laces",
+    "score": null
+   },
+   "home": {
+    "name": "Phantom",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/ljbteflg3zf7"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  },
+  {
+   "id": "t16f8c1ja6jk",
+   "date": "2027-03-05",
+   "phase": "REG",
+   "round": "",
+   "venue": "Sephora Arena, Miami, FL",
+   "played": false,
+   "tipoff_utc": null,
+   "away": {
+    "name": "Breeze",
+    "score": null
+   },
+   "home": {
+    "name": "Vinyl",
+    "score": null
+   },
+   "competition": "REG",
+   "links": {
+    "game": "https://www.unrivaled.basketball/game/t16f8c1ja6jk"
+   },
+   "lines": {},
+   "validated": false,
+   "youtube": null
+  }
+ ]
+}

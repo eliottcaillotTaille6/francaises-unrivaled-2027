@@ -1,0 +1,8 @@
+{
+  "name": "francaises-unrivaled",
+  "version": "1.0.0",
+  "description": "Les Françaises en Unrivaled, match par match",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Les Françaises en Unrivaled",
+  "season": "2027",
+  "update_workflow_url": "https://github.com/eliottcaillotTaille6/francaises-unrivaled-2027/actions/workflows/update.yml",
+  "highlight": {
+    "points": 0,
+    "players": {}
+  },
+  "youtube": {
+    "label": "YouTube",
+    "search_url": "https://www.youtube.com/@UnrivaledBasketball/search?query="
+  }
+}

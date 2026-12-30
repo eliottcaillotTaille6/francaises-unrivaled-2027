@@ -1,0 +1,6 @@
+{
+  "competitions": [
+    { "code": "REG", "name": "Saison régulière", "short": "Saison", "zones": "" },
+    { "code": "PO", "name": "Playoffs", "short": "Playoffs", "zones": "" }
+  ]
+}

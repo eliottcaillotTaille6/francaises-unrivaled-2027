@@ -1,0 +1,5 @@
+[
+ { "id": "gabby-williams", "name": "Gabby Williams", "club": "Laces", "position": "Forward", "height_cm": 180, "dob": "1996-09-09", "unrivaled_slug": "gabby-williams-8qyinsyrymnw", "competitions": ["REG"] },
+ { "id": "marine-johannes", "name": "Marine Johannès", "club": "Laces", "position": "Guard", "height_cm": 178, "dob": "1995-01-21", "unrivaled_slug": "marine-johannes-0z40b9zire54", "competitions": ["REG"] },
+ { "id": "dominique-malonga", "name": "Dominique Malonga", "club": "Breeze", "position": "Forward", "height_cm": 198, "dob": "2005-11-16", "unrivaled_slug": "dominique-malonga-15pjdtbbffgx", "competitions": ["REG"] }
+]
