@@ -1,5 +1,6 @@
 // Lecture de unrivaled.basketball (pages publiques ; robots.txt n'interdit ni /schedule ni /game).
 //   /schedule?season=AAAA            tous les matchs de la saison : équipes, horaire (heure de New York) puis score
+//   /players?season=AAAA             effectifs : nom, équipe, poste, taille
 //   /game/<id>                       horaire d'un match déjà joué
 //   /game/<id>/box-score             feuille de match
 //   /game/<id>/videos/full-game      match complet (YouTube)
@@ -74,7 +75,7 @@ export function parseBox(html) {
       if (cells[0] === 'TEAM') total = Number(cells[2]);
       const slug = /href="\/player\/([^"]+)"/.exec(row)?.[1];
       if (!slug) continue;
-      const p = { slug, number: /#\s*(\d+)$/.exec(cells[0])?.[1] ?? '', starter: /^S /.test(cells[0]), stats: null };
+      const p = { slug, name: text(/href="\/player\/[^"]+"[^>]*>([\s\S]*?)<\/a>/.exec(row)?.[1] ?? '').replace(/^S /, '').replace(/\s*#\s*\d*$/, ''), number: /#\s*(\d+)$/.exec(cells[0])?.[1] ?? '', starter: /^S /.test(cells[0]), stats: null };
       if (cells.length === COLS.length + 1) {
         const v = Object.fromEntries(COLS.map((k, i) => [k, cells[i + 1]]));
         const made = (s) => s.split('-').map(Number);
@@ -89,6 +90,22 @@ export function parseBox(html) {
     return { players, total, points: players.reduce((a, p) => a + (p.stats?.pts ?? 0), 0) };
   });
 }
+
+const POSITIONS = { G: 'Guard', W: 'Wing', F: 'Forward', C: 'Center' };
+
+/** Effectifs de la saison : une ligne par joueuse. */
+export function parsePlayers(html) {
+  const out = [];
+  for (const [, row] of noScript(html).matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)) {
+    const slug = /href="\/player\/([^"]+)"/.exec(row)?.[1];
+    if (!slug) continue;
+    const [name, club, position, height] = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((m) => text(m[1]));
+    const h = /^(\d+)-(\d+)$/.exec(height ?? '');
+    out.push({ slug, name, club, position: POSITIONS[position] ?? '', height_cm: h ? Math.round((Number(h[1]) * 12 + Number(h[2])) * 2.54) : null });
+  }
+  return out;
+}
+export const roster = async (season) => parsePlayers(await fetchText(`${SITE}/players?season=${season}`, { ttl: 0 }));
 
 export const schedule = async (season) => parseSchedule(await fetchText(`${SITE}/schedule?season=${season}`, { ttl: 0 }));
 export const boxscore = async (id) => parseBox(await fetchText(`${SITE}/game/${id}/box-score`, { ttl: 0 }));

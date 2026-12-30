@@ -39,11 +39,12 @@ const age = (dob) => {   // âge exact (anniversaire compris), date de Paris
 // Postes FIBA en français
 const POSTES = {
   'Point Guard': 'Meneuse', 'Shooting Guard': 'Arrière', Guard: 'Arrière', 'Small Forward': 'Ailière',
-  Forward: 'Ailière', 'Power Forward': 'Ailière forte', Center: 'Pivot',
+  Wing: 'Ailière', Forward: 'Intérieure', 'Power Forward': 'Ailière forte', Center: 'Pivot',
   PG: 'Meneuse', SG: 'Arrière', G: 'Arrière', SF: 'Ailière', F: 'Ailière', PF: 'Ailière forte', C: 'Pivot',
 };
 const poste = (p) => POSTES[p] ?? p ?? '';
 const compName = (code) => state.comps[code]?.name ?? code;
+const clubName = (c) => (c === 'Player Pool' ? 'Réserve (sans équipe)' : c); // joueuses remplaçantes de la ligue
 const teamName = (t) => t.short || t.name; // nom d'usage du club (le nom officiel est souvent plus long)
 const compBadge = (g) => `<span class="badge comp" title="${esc(compName(g.competition))}">${esc(state.comps[g.competition]?.short ?? g.competition)}</span>`;
 
@@ -164,6 +165,8 @@ document.addEventListener('click', async (e) => {
 const linksHTML = (g, line) => `<div class="links">${gameLinks(g, line).map(linkTag).join('')}${lineButton(line)}</div>`;
 
 // ---------- calculs ----------
+const isFrench = (id) => Boolean(state.byId.get(id)?.french);
+const frenchIn = (g) => state.players.filter((p) => p.french && [g.home.name, g.away.name].includes(p.club));
 function perspective(g, l) {
   const us = l.side === 'home' ? g.home : g.away;
   const them = us === g.home ? g.away : g.home;
@@ -172,20 +175,16 @@ function perspective(g, l) {
   return { us, them, where, res };
 }
 
-// Ligne encadrée : points au moins égaux au seuil de la joueuse (config/site.json → highlight.players,
-// sinon highlight.points), ou double-double / triple-double.
+// Ligne encadrée : points au moins égaux au seuil de la joueuse (config/site.json → highlight : `players` pour une
+// joueuse précise, `points` pour les Françaises, `others` pour les autres). Les double-doubles ne comptent pas.
 function pointsThreshold(playerId) {
   const h = state.config.highlight ?? {};
-  return h.players?.[playerId] ?? h.points ?? 15;
+  return h.players?.[playerId] ?? (isFrench(playerId) ? h.points ?? 0 : h.others ?? 30);
 }
 function isBig(s, playerId) {
   if (!s) return { big: false, tags: [] };
-  const tens = ['pts', 'reb', 'ast', 'stl', 'blk'].filter((k) => s[k] >= 10).length;
-  const tags = [];
-  if (s.pts >= pointsThreshold(playerId)) tags.push(`${s.pts} pts`);
-  if (tens >= 3) tags.push('Triple-double');
-  else if (tens === 2) tags.push('Double-double');
-  return { big: tags.length > 0, tags };
+  const big = s.pts >= pointsThreshold(playerId);
+  return { big, tags: big ? [`${s.pts} pts`] : [] };
 }
 
 // Toutes les lignes d'une joueuse, du plus ancien au plus récent.
@@ -271,22 +270,28 @@ function pageHome(weekStart) {
   const games = state.games.filter((g) => g.date >= start && g.date <= end);
   const done = games.filter((g) => g.played).length;
   const lines = games.flatMap((g) => Object.values(g.lines ?? {}).map((l) => ({ g, l })));
-  // lignes encadrées d'abord, puis les autres ; dans chaque groupe, par points
-  const played = lines.filter((x) => x.l.status === 'played' && x.l.stats).sort((a, b) =>
-    isBig(b.l.stats, b.l.player_id).big - isBig(a.l.stats, a.l.player_id).big || b.l.stats.pts - a.l.stats.pts || b.l.stats.reb - a.l.stats.reb);
-  const others = lines.filter((x) => x.l.status !== 'played');
+  // Françaises d'abord, puis les autres joueuses encadrées ; le reste de la ligue est replié dessous
+  const all = lines.filter((x) => x.l.status === 'played' && x.l.stats).sort((a, b) => b.l.stats.pts - a.l.stats.pts || b.l.stats.reb - a.l.stats.reb);
+  const ours = all.filter((x) => isFrench(x.l.player_id));
+  const stars = all.filter((x) => !isFrench(x.l.player_id) && isBig(x.l.stats, x.l.player_id).big);
+  const rest = all.filter((x) => !ours.includes(x) && !stars.includes(x));
+  const others = lines.filter((x) => x.l.status !== 'played' && isFrench(x.l.player_id));
+  const limit = state.config.highlight?.others ?? 30;
   const prev = days.filter((d) => d < start).at(-1);
   const next = days.find((d) => d > end);
   const range = `du lundi ${dateFR(start, { day: 'numeric', month: 'long' })} au dimanche ${dateFR(end, { day: 'numeric', month: 'long', year: 'numeric' })}`;
   const title = start === current ? 'Cette semaine' : `Semaine du ${dateFR(start, { day: 'numeric', month: 'long' })}`;
   return `<h1>${esc(title)}</h1>
-    <p class="page-sub">${esc(range)} · ${games.length} match${games.length > 1 ? 's' : ''} de nos Françaises${games.length ? `, ${done} joué${done > 1 ? 's' : ''}` : ''}</p>
+    <p class="page-sub">${esc(range)} · ${games.length} match${games.length > 1 ? 's' : ''}${games.length ? `, ${done} joué${done > 1 ? 's' : ''}` : ''}</p>
     <div class="day-nav">
       ${prev ? `<a class="btn ghost" href="#/semaine/${mondayOf(prev)}">← Semaine précédente</a>` : ''}
       ${next ? `<a class="btn ghost" href="#/semaine/${mondayOf(next)}">Semaine suivante →</a>` : start < current ? '<a class="btn ghost" href="#/">Cette semaine →</a>' : ''}
       <a class="btn ghost" href="#/calendrier${games.length ? `/${games[0].date}` : ''}">Calendrier</a>
     </div>
-    <div class="cards">${played.map(({ g, l }) => cardHTML(g, l)).join('') || `<p class="empty">${start === current ? 'Pas encore de match cette semaine.' : 'Aucune joueuse n\'a joué cette semaine-là.'}</p>`}</div>
+    ${all.length ? '<h2>Nos Françaises</h2>' : ''}
+    <div class="cards">${ours.map(({ g, l }) => cardHTML(g, l)).join('') || `<p class="empty">${start === current && !all.length ? 'Pas encore de match cette semaine.' : 'Aucune Française n\'a joué cette semaine-là.'}</p>`}</div>
+    ${stars.length ? `<h2>À ${limit} points et plus</h2><div class="cards">${stars.map(({ g, l }) => cardHTML(g, l)).join('')}</div>` : ''}
+    ${rest.length ? `<details class="league"><summary>Toutes les autres joueuses de la semaine (${rest.length} lignes)</summary><ul>${rest.map(({ g, l }) => `<li><a href="#/joueuse/${esc(l.player_id)}">${esc(state.byId.get(l.player_id)?.name ?? l.player_id)}</a> <span class="muted">${esc(l.team)}, ${esc(dateShortFR(g.date))} vs ${esc(teamName(perspective(g, l).them))}</span> : ${l.stats.pts} pts, ${l.stats.reb} reb, ${l.stats.ast} pd</li>`).join('')}</ul></details>` : ''}
     ${start === current ? nextGames(3) : ''}
     ${others.length ? `<div class="absents"><h2>N'ont pas joué</h2><ul>${others.map(({ g, l }) => `<li><a href="#/joueuse/${esc(l.player_id)}">${esc(state.byId.get(l.player_id)?.name ?? l.player_id)}</a> (${esc(l.team)}, ${esc(dateShortFR(g.date))} ${perspective(g, l).where} ${esc(teamName(perspective(g, l).them))}) : ${statusText(l)}</li>`).join('')}</ul></div>` : ''}`;
 }
@@ -297,22 +302,22 @@ const pendingGames = (player) => state.games.filter((g) => !g.validated && (!pla
 function upcomingBlock(g) {
   const now = Date.now(), t = g.tipoff_utc ? Date.parse(g.tipoff_utc) : Infinity;
   const live = g.played || t <= now - 2 * 3600e3 ? 'terminé, stats à la prochaine mise à jour' : t <= now ? 'commencé' : '';
-  const ours = state.players.filter((p) => [g.home.name, g.away.name].includes(p.club));
+  const ours = frenchIn(g);
   return `<section class="game-block">
     <h3>${esc(teamName(g.away))} – ${esc(teamName(g.home))}</h3>
     <div class="game-meta">${esc(whenFR(g))}${live ? ` · <strong>${live}</strong>` : ''}<br>${esc(phase(g))}${g.venue ? ` · ${esc(g.venue)}` : ''}</div>
-    <ul>${ours.map((p) => `<li><a href="#/joueuse/${esc(p.id)}"><strong>${esc(p.name)}</strong></a> <span class="muted">${esc(p.club)}</span></li>`).join('')}</ul>
+    ${ours.length ? `<ul>${ours.map((p) => `<li><a href="#/joueuse/${esc(p.id)}"><strong>${esc(p.name)}</strong></a> <span class="muted">${esc(p.club)}</span></li>`).join('')}</ul>` : ''}
     <div class="links">${linkTag({ label: 'Fiche du match', url: g.links.game })}</div>
   </section>`;
 }
 function nextGames(n) {
-  const list = pendingGames().slice(0, n);
-  return list.length ? `<h2>Prochains matchs</h2>${list.map(upcomingBlock).join('')}<p><a href="#/a-venir">Tous les matchs à venir →</a></p>` : '';
+  const list = pendingGames().filter((g) => frenchIn(g).length).slice(0, n);
+  return list.length ? `<h2>Prochains matchs de nos Françaises</h2>${list.map(upcomingBlock).join('')}<p><a href="#/a-venir">Tous les matchs à venir →</a></p>` : '';
 }
 function pageUpcoming() {
   const list = pendingGames();
   return `<h1>Matchs à venir</h1>
-    <p class="page-sub">${list.length} match${list.length > 1 ? 's' : ''} de nos Françaises · heures de Paris</p>
+    <p class="page-sub">${list.length} match${list.length > 1 ? 's' : ''}, dont ${list.filter((g) => frenchIn(g).length).length} avec une Française · heures de Paris</p>
     ${list.map(upcomingBlock).join('') || '<p class="empty">Aucun match au calendrier.</p>'}`;
 }
 
@@ -334,7 +339,7 @@ function pagePlayer(id) {
   const log = playerLog(id);
   const comps = [...new Set(log.map((x) => x.g.competition))];
   const bio = [
-    ['Club', `${p.club}${p.country_label ? ` (${p.country_label})` : ''}`],
+    ['Club', `${clubName(p.club)}${p.country_label ? ` (${p.country_label})` : ''}`],
     ['Prochain match', pendingGames(p)[0] ? `${[pendingGames(p)[0].home, pendingGames(p)[0].away].filter((t) => t.name !== p.club).map((t) => `vs ${teamName(t)}`)[0]}, ${whenFR(pendingGames(p)[0])}` : ''],
     ['Poste', poste(p.position)], ['Taille', p.height_cm ? `${p.height_cm} cm` : ''],
     ['Numéro', p.number], ['Naissance', p.dob ? `${dateFR(p.dob, { day: 'numeric', month: 'long', year: 'numeric' })} (${age(p.dob)} ans)` : ''],
@@ -411,7 +416,7 @@ function gameLogTable(log) {
 }
 
 // ---------- tableau général ----------
-const tableState = { sort: 'pts', dir: -1, comp: '', club: '', country: '', pos: '' };
+const tableState = { sort: 'pts', dir: -1, who: '', comp: '', club: '', country: '', pos: '' };
 const COLS = [
   ['name', 'Joueuse', 'l'], ['gp', 'MJ'], ['pts', 'PTS'], ['reb', 'REB'], ['ast', 'PD'], ['min', 'MIN'],
   ['stl', 'INT'], ['blk', 'CTR'], ['to', 'BP'], ['fgp', 'Tirs %'], ['tpp', '3 pts %'], ['ftp', 'LF %'],
@@ -422,7 +427,7 @@ function tableRows() {
   return state.players.map((p) => {
     const a = averages(p.id, tableState.comp);
     return {
-      id: p.id, name: p.name, club: p.club, country: p.country_label, comps: p.competitions, pos: poste(p.position) || 'Non précisé',
+      id: p.id, name: p.name, french: Boolean(p.french), club: clubName(p.club), country: p.country_label, comps: p.competitions, pos: poste(p.position) || 'Non précisé',
       gp: a.gp, min: a.min, pts: a.pts, reb: a.reb, ast: a.ast, stl: a.stl, blk: a.blk, to: a.to,
       fgp: a.fga ? a.fgm / a.fga : NaN, tpp: a.tpa ? a.tpm / a.tpa : NaN, ftp: a.fta ? a.ftm / a.fta : NaN,
     };
@@ -432,9 +437,9 @@ function tableRows() {
 function pageTable() {
   const all = tableRows();
   const opts = (vals, cur) => [...new Set(vals)].filter(Boolean).sort((a, b) => a.localeCompare(b, 'fr')).map((v) => `<option${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
-  const { comp, club, country, pos, sort, dir } = tableState;
+  const { who, comp, club, country, pos, sort, dir } = tableState;
   const rows = all
-    .filter((r) => (!club || r.club === club) && (!country || r.country === country) && (!pos || r.pos === pos))
+    .filter((r) => (!who || r.french) && (!club || r.club === club) && (!country || r.country === country) && (!pos || r.pos === pos))
     .sort((a, b) => {
       const x = a[sort], y = b[sort];
       if (typeof x === 'string') return dir * x.localeCompare(y, 'fr');
@@ -452,10 +457,11 @@ function pageTable() {
   return `<h1>Tableau général</h1>
     <p class="page-sub">${rows.length} joueuses · moyennes par match joué${comp ? ` · ${esc(compName(comp))}` : ''}</p>
     <div class="filters" role="group" aria-label="Filtres">
+      <label>Joueuses<select data-filter="who" class="${who ? 'active' : ''}"><option value="">Toute la ligue</option><option value="fr"${who ? ' selected' : ''}>Françaises</option></select></label>
       <label>Compétition<select data-filter="comp" class="${comp ? 'active' : ''}"><option value="">Toutes</option>${compOpts}</select></label>
       <label>Club<select data-filter="club" class="${club ? 'active' : ''}"><option value="">Tous</option>${opts(all.map((r) => r.club), club)}</select></label>
       <label>Poste<select data-filter="pos" class="${pos ? 'active' : ''}"><option value="">Tous</option>${opts(all.map((r) => r.pos), pos)}</select></label>
-      ${comp || club || country || pos ? '<button class="btn ghost" data-reset>Réinitialiser</button>' : ''}
+      ${who || comp || club || country || pos ? '<button class="btn ghost" data-reset>Réinitialiser</button>' : ''}
     </div>
     <div class="table-wrap"><table>
       <thead><tr>${COLS.map(([k, label, cls], i) => `<th class="${cls ?? ''}${i === 0 ? ' first-col' : ''}" aria-sort="${k === sort ? (dir < 0 ? 'descending' : 'ascending') : 'none'}"><button data-sort="${k}">${label}</button></th>`).join('')}</tr></thead>
@@ -473,7 +479,7 @@ $main.addEventListener('click', (e) => {
     document.querySelector(`[data-sort="${k}"]`)?.focus();
   }
   if (e.target.closest('[data-reset]')) {
-    Object.assign(tableState, { comp: '', club: '', country: '', pos: '' });
+    Object.assign(tableState, { who: '', comp: '', club: '', country: '', pos: '' });
     render();
   }
 });
@@ -497,7 +503,7 @@ function pageCalendar(day) {
   const next = i >= 0 ? days[i + 1] : days.find((x) => x > d);
   const block = (g) => {
     if (!g.validated) return upcomingBlock(g);
-    const lines = Object.values(g.lines ?? {}).sort((a, b) => (b.stats?.pts ?? -1) - (a.stats?.pts ?? -1));
+    const lines = Object.values(g.lines ?? {}).filter((l) => l.stats || isFrench(l.player_id)).sort((a, b) => isFrench(b.player_id) - isFrench(a.player_id) || (b.stats?.pts ?? -1) - (a.stats?.pts ?? -1));
     return `<section class="game-block">
       <h3>${esc(teamName(g.away))} ${g.away.score ?? ''} – ${g.home.score ?? ''} ${esc(teamName(g.home))}</h3>
       <div class="game-meta">${compBadge(g)} ${esc(whenFR(g))}${g.venue ? ` · ${esc(g.venue)}` : ''}</div>
@@ -517,8 +523,8 @@ function pageCalendar(day) {
       <label class="filters" style="margin:0"><span class="sr">Date</span><input type="date" id="day-picker" class="active" value="${d}" min="2027-01-08" max="2027-03-31"></label>
       ${next ? `<a class="btn ghost" href="#/calendrier/${next}" aria-label="Journée suivante">${esc(dateShortFR(next))} →</a>` : ''}
     </div>
-    <p class="page-sub">${esc(dateFR(d))} (date US) · ${games.length} match${games.length > 1 ? 's' : ''} avec une Française</p>
-    ${games.map(block).join('') || '<p class="empty">Aucun match de Française enregistré ce jour-là.</p>'}`;
+    <p class="page-sub">${esc(dateFR(d))} (date US) · ${games.length} match${games.length > 1 ? 's' : ''}</p>
+    ${games.map(block).join('') || '<p class="empty">Aucun match ce jour-là.</p>'}`;
 }
 
 // ---------- infobulle du graphique ----------
@@ -584,7 +590,8 @@ async function load() {
     const excluded = new Set(config.excluded_players ?? []);
     state.players = players.filter((p) => p.active !== false && !excluded.has(p.id));
     state.byId = new Map(players.map((p) => [p.id, p]));
-    state.games = games.games ?? [];
+    // `league` : les joueuses non encadrées, rangées à part pour que le passage automatique du Clipper les ignore
+    state.games = (games.games ?? []).map((g) => ({ ...g, lines: { ...g.league, ...g.lines } }));
     state.comps = Object.fromEntries((comps.competitions ?? []).map((c) => [c.code, c]));
     state.config = config;
     state.updated = games.updated ?? null;
