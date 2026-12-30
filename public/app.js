@@ -82,7 +82,7 @@ function clipLink(g, l) {
     pbp: g.links.livestats ?? g.links.pbp, // feuille FIBA LiveStats, ou page du match qui publie le play-by-play (LMKL)
     name: state.byId.get(l.player_id)?.name ?? '',
     number: l.jersey ?? '',
-    team: l.side === 'home' ? '1' : '2', // FIBA LiveStats : équipe 1 = à domicile
+    team: l.side === 'home' ? '2' : '1', // play-by-play d'Unrivaled : équipe 1 = la visiteuse
     zones: state.comps[g.competition]?.zones ?? '', // habillage TV du championnat : zones posées et analyse lancée
     t: Date.now().toString(36), // adresse unique : Chrome ne ressert jamais une ancienne page de l'outil
   });

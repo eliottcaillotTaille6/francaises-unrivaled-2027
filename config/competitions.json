@@ -1,6 +1,6 @@
 {
   "competitions": [
-    { "code": "REG", "name": "Saison régulière", "short": "Saison", "zones": "" },
-    { "code": "PO", "name": "Playoffs", "short": "Playoffs", "zones": "" }
+    { "code": "REG", "name": "Saison régulière", "short": "Saison", "zones": "unrivaled" },
+    { "code": "PO", "name": "Playoffs", "short": "Playoffs", "zones": "unrivaled" }
   ]
 }

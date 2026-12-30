@@ -2,6 +2,10 @@
   "title": "Les Françaises en Unrivaled",
   "season": "2027",
   "update_workflow_url": "https://github.com/eliottcaillotTaille6/francaises-unrivaled-2027/actions/workflows/update.yml",
+  "clipping": {
+    "label": "Clipper",
+    "url": "http://127.0.0.1:8765/"
+  },
   "highlight": {
     "points": 0,
     "players": {}
